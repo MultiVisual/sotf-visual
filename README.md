@@ -1,4 +1,5 @@
 # SOTF Visual
+![Logo](src/assets/logo.png)
 
 An in-game menu for Sons Of The Forest. I made it because my laptop could not keep a steady frame rate in the forest during co-op, and it grew a few things we wanted while playing.
 
