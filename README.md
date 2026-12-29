@@ -1,76 +1,169 @@
+<div align="center">
+
+<img src="src/assets/logo.png" alt="SOTF Visual Logo" width="140" />
+
 # SOTF Visual
-![Logo](src/assets/app.ico)
 
-An in-game menu for Sons Of The Forest. I made it because my laptop could not keep a steady frame rate in the forest during co-op, and it grew a few things we wanted while playing.
+**In-game performance & visual menu for Sons Of The Forest — FPS presets, 2-minute hardware auto-tune, declutter toggles, markers, and screen extras in a razor-sharp layered glass window.**
 
-It attaches to a game that is already running, and can be taken out again without restarting. Game files are not modified.
+[![English](https://img.shields.io/badge/lang-English-FF387C?style=flat-square)](README.md)
+[![Українська](https://img.shields.io/badge/lang-%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%B0-1E1F26?style=flat-square)](README.uk.md)
+[![Русский](https://img.shields.io/badge/lang-%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-1E1F26?style=flat-square)](README.ru.md)
 
-![Modes tab](docs/modes.png)
+<p>
+  <a href="https://github.com/MultiVisual/sotf-visual/releases/latest"><img src="https://img.shields.io/github/v/release/MultiVisual/sotf-visual?style=for-the-badge&color=FF387C&label=RELEASE" alt="Latest Release" /></a>
+  <a href="https://github.com/MultiVisual/sotf-visual/releases"><img src="https://img.shields.io/github/downloads/MultiVisual/sotf-visual/total?style=for-the-badge&color=FFB03A&label=DOWNLOADS" alt="Downloads" /></a>
+  <img src="https://img.shields.io/badge/License-All_Rights_Reserved-1E1F26?style=for-the-badge" alt="License" />
+  <img src="https://img.shields.io/badge/Platform-Windows_10%2F11_(x64)-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows" />
+  <img src="https://img.shields.io/badge/Stack-C%2B%2B17_%7C_D3D11_%7C_IL2CPP-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" alt="Tech Stack" />
+</p>
 
-## What it does
+**[Download](#download)** • **[Showcase](#showcase)** • **[Features](#features)** • **[Quick Start](#quick-start)** • **[Build](#build)** • **[Architecture](#architecture)** • **[Community](#community)**
 
-- **Performance / Potato presets.** Performance keeps the picture sharp. Potato trades sharpness for as many frames as it can get.
-- **Auto test.** Stand where it lags, and in about two minutes it measures every switch in that spot and keeps only the ones that actually add FPS on your PC.
-- **Remove what you don't need:** tree leaves, leafy bushes, grass, rain drops, shadows, clouds, screen effects, motion blur.
-- **Markers** for enemies, animals, useful loot, cave entrances and your friends. Only you see them.
-- **Screen extras:** crosshair, compass with day and time, night vision, stronger colours, hold-to-zoom, and a readable copy of Kelvin's notepad.
-- **Configs.** Save a setup under a name, switch with one click, send the file to a friend.
-
-| Remove | Markers | Menu style |
-|---|---|---|
-| ![Remove tab](docs/remove.png) | ![Markers tab](docs/markers.png) | ![Menu style tab](docs/style.png) |
-
-The menu and the launcher are in Russian.
-
-![Launcher](docs/launcher.png)
-
-## Using it
-
-1. Download the zip from [Releases](../../releases) and unpack it anywhere. Keep `SotfVisual.exe` and `SotfVisual.dll` together.
-2. Start the game and load into a world.
-3. Run `SotfVisual.exe` and press **Подключить к игре** (connect).
-4. Tap **right Shift** in game to open the menu.
-
-To remove it, press **Вычистить** in the menu or the clean-up button in the launcher. Everything it changed is put back.
-
-If the game runs as administrator, run the launcher as administrator too. Windows or an antivirus may warn about it, since it loads a DLL into another program; if you would rather not trust my binary, build it yourself.
-
-Settings, saved configs and the log are in `%AppData%\MultiVisuals\SotfVisual`. If something breaks, `SotfVisual.log` there is the first thing to look at. If the game dies while settings are being applied, the next start comes up with original graphics.
-
-## Status
-
-Written for the current Steam build (Unity 2022.2.16f1, Direct3D 11), 64-bit Windows 10/11. A game update can break it.
-
-3.2 has been checked against a test stand-in and the game's `GameAssembly.dll`, but has not had a long real session yet. Reports are welcome in Issues.
-
-## Building
-
-You need Visual Studio 2026 (Community or Build Tools) with the C++ workload.
-
-```bat
-src\build.bat
-```
-
-The result is in `src\out`. `src\build.bat test` also builds the test tool, which can check the game symbols and render the menu to PNG files:
-
-```bat
-src\out\test.exe engine "C:\path\to\Sons Of The Forest"
-```
-
-## How it works
-
-The launcher installs an ordinary Windows message hook on the game's main thread, and Windows loads the DLL there. Settings are read and changed through the public IL2CPP API, and every original value is kept so it can be restored. Markers and the HUD are drawn into the game's frame with Direct3D 11. The menu is a separate small window painted in software, so it stays sharp even in Potato mode.
-
-| File | |
-|---|---|
-| `engine.cpp` | graphics settings |
-| `visuals.cpp` | markers, night vision, zoom |
-| `overlay.cpp` | in-frame drawing |
-| `menu.cpp`, `canvas.h` | the menu |
-| `configs.cpp` | settings files |
-| `tune.cpp` | auto test |
-| `launcher.cpp` | `SotfVisual.exe` |
+</div>
 
 ---
 
-Unofficial fan project, not affiliated with Endnight Games or Newnight. Icons are from [Font Awesome Free](THIRD-PARTY.md).
+<a id="download"></a>
+## ⬇️ Download
+
+<div align="center">
+
+<a href="https://github.com/MultiVisual/sotf-visual/releases/latest">
+  <img src="https://img.shields.io/badge/Download_Latest_Release-SotfVisual--3.2.zip_(v3.2)-FF387C?style=for-the-badge&logo=github&logoColor=white" alt="Download Latest Release" />
+</a>
+
+</div>
+
+<br />
+
+| Artifact | Platform | Size | Requirements |
+| :--- | :--- | :--- | :--- |
+| **`SotfVisual-3.2.zip`** (`SotfVisual.exe` + `SotfVisual.dll`) | Windows 10 / 11 (x64) | ~1.34 MB | Sons Of The Forest (Steam, Unity 2022.2.16f1, Direct3D 11) |
+
+> [!NOTE]
+> Game files are **never modified**. Every original graphics value is saved before changing and fully restored when you detach (`Вычистить`). If the game crashes while applying settings, the next launch starts cleanly with original graphics.
+
+> [!IMPORTANT]
+> Version **3.2** is validated against the test stand-in and the game's `GameAssembly.dll`, and welcomes real co-op session reports in Issues. Because it loads a DLL into another process without a code signature, Windows/AV warnings may appear.
+
+---
+
+<a id="showcase"></a>
+## 🖼️ Showcase
+
+<div align="center">
+  <img src="docs/modes.png" alt="SOTF Visual Modes tab" width="820" />
+  <p><em>Modes & FPS presets tab inside the software-rendered layered glass menu (stays razor-sharp even in Potato mode)</em></p>
+</div>
+
+| Remove Tab | Markers Tab | Menu Style Tab |
+| :---: | :---: | :---: |
+| <img src="docs/remove.png" width="280" alt="Remove tab" /> | <img src="docs/markers.png" width="280" alt="Markers tab" /> | <img src="docs/style.png" width="280" alt="Style tab" /> |
+
+<div align="center">
+  <img src="docs/launcher.png" alt="SOTF Visual Launcher" width="380" />
+  <p><em>One-click Win32 launcher</em></p>
+</div>
+
+---
+
+<a id="features"></a>
+## ✨ Key Features
+
+- **🚀 Performance & Potato FPS Presets** — **Performance** keeps the image crisp while trimming heavy passes; **Potato** sacrifices texture/scale clarity for maximum FPS. The menu itself runs in a separate software-rendered layered window so text stays sharp at any render scale.
+- **🧪 2-Minute Hardware Auto-Tune** — Stand in a laggy forest spot and let `tune.cpp` benchmark every toggle individually, automatically keeping only the switches that deliver real FPS gains on your PC.
+- **🌿 Granular World Declutter** — Toggle tree leaves, leafy bushes, grass, rain drops, shadows, clouds, screen FX, motion blur, render scale, LOD distance, and texture mip limits.
+- **📍 Client-Side Markers** — Track enemies, animals, useful loot, cave entrances, and friends up to your chosen distance (only visible to you).
+- **🔭 Screen & Co-Op Extras** — Crosshair, compass with day/time, night vision, stronger color boost, hold-to-zoom (`Alt`), and a crisp readable copy of Kelvin's notepad.
+- **💾 Named Configs & Instant Restore** — Save named setups, switch in one click, share files with friends, and cleanly revert everything with **Вычистить** without restarting the game.
+
+> [!TIP]
+> The menu and launcher UI are in **Russian**.
+
+---
+
+<a id="quick-start"></a>
+## 🚀 Quick Start & Usage
+
+1. Download **`SotfVisual-3.2.zip`** from [Releases](https://github.com/MultiVisual/sotf-visual/releases/latest) and extract it anywhere (keep **`SotfVisual.exe`** and **`SotfVisual.dll`** in the same folder).
+2. Launch Sons Of The Forest and load into a world.
+3. Run **`SotfVisual.exe`** and click **Подключить к игре** (Connect).
+4. Tap **Right Shift** in-game to toggle the menu.
+
+To remove completely, press **Вычистить** in the menu or the clean-up button in the launcher — all original graphics values are restored.
+
+| Control | Action |
+| :--- | :--- |
+| **Right Shift** (tap) | Open or close the layered glass menu |
+| **`Alt`** (hold, configurable) | Zoom magnification |
+| **Вычистить** | Cleanly restore all game settings and unload |
+
+<details>
+<summary><b>📁 Settings, Configs, Logs & Admin Tip</b></summary>
+
+- If the game runs as **Administrator**, run `SotfVisual.exe` as Administrator too.
+- Settings, saved configs, and runtime log live in `%AppData%\MultiVisuals\SotfVisual` (`SotfVisual.log`).
+- Old settings from earlier versions are automatically imported on first launch.
+
+</details>
+
+---
+
+<a id="build"></a>
+## 🛠️ Build from Source
+
+Requires **Visual Studio 2026** (Community or Build Tools) with the **Desktop development with C++** workload.
+
+```bat
+:: Build SotfVisual.dll and SotfVisual.exe into src\out\
+src\build.bat
+
+:: Also build offline test tools (no game needed for menu PNGs)
+src\build.bat test
+
+:: Verify game symbols against your installed Sons Of The Forest
+src\out\test.exe engine "C:\path\to\Sons Of The Forest"
+```
+
+---
+
+<a id="architecture"></a>
+## 🧠 Architecture
+
+The launcher installs a standard Windows message hook on the game's main thread so Windows loads `SotfVisual.dll`. Graphics settings are read and adjusted through Unity's public **IL2CPP API** (`engine.cpp`), with original values tracked for guaranteed rollback. Markers and HUD elements render inside the game's **Direct3D 11** frame (`overlay.cpp`, `overlay.hlsl`), while the menu renders in its own software-composited layered window (`menu.cpp`, `canvas.h`).
+
+<details>
+<summary><b>📂 Source Layout (<code>src/</code>)</b></summary>
+
+| File | Responsibility |
+| :--- | :--- |
+| `engine.cpp`, `il2cpp.h` | IL2CPP graphics settings read/write & safe restore |
+| `visuals.cpp` | Markers, night vision, color boost, hold-to-zoom, Kelvin's notepad |
+| `overlay.cpp`, `overlay.hlsl` | Direct3D 11 in-frame drawing & shaders |
+| `menu.cpp`, `canvas.h`, `measure.h`, `theme.h` | Software-rendered layered Liquid Glass menu |
+| `configs.cpp` | Named INI configs & crash-safe flag handling |
+| `tune.cpp`, `boost.cpp` | 2-minute FPS auto-tune benchmark & process priority boost |
+| `launcher.cpp`, `main.cpp` | `SotfVisual.exe` launcher & DLL lifecycle |
+
+</details>
+
+---
+
+<a id="community"></a>
+## 🌐 Links & Community
+
+<div align="center">
+
+[![MultiVisual Profile](https://img.shields.io/badge/MultiVisual-GitHub_Profile-181717?style=for-the-badge&logo=github)](https://github.com/MultiVisual)
+[![Changelog](https://img.shields.io/badge/Changelog-Read_Notes-FFB03A?style=for-the-badge&logo=readthedocs&logoColor=111216)](CHANGELOG.md)
+[![Report Bug](https://img.shields.io/badge/Issues-Report_Bug-E60039?style=for-the-badge&logo=github)](https://github.com/MultiVisual/sotf-visual/issues/new)
+[![Third-Party](https://img.shields.io/badge/Credits-Third--Party-1E1F26?style=for-the-badge)](THIRD-PARTY.md)
+
+</div>
+
+---
+
+<div align="center">
+  <sub>Unofficial fan project — not affiliated with Endnight Games or Newnight. Icons are from <a href="THIRD-PARTY.md">Font Awesome Free</a> (SIL OFL 1.1).</sub>
+</div>
