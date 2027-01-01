@@ -31,7 +31,7 @@
 <div align="center">
 
 <a href="https://github.com/MultiVisual/sotf-visual/releases/latest">
-  <img src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C_%D0%BF%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BD%D0%B8%D0%B9_%D1%80%D0%B5%D0%BB%D0%B8%D0%B7-SotfVisual--3.2.zip_(v3.2)-FF387C?style=for-the-badge&logo=github&logoColor=white" alt="Скачать последний релиз" />
+  <img src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C_%D0%BF%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BD%D0%B8%D0%B9_%D1%80%D0%B5%D0%BB%D0%B8%D0%B7-SotfVisual.exe_(v3.3)-FF387C?style=for-the-badge&logo=github&logoColor=white" alt="Скачать последний релиз" />
 </a>
 
 </div>
@@ -40,13 +40,13 @@
 
 | Файл | Платформа | Размер | Требования |
 | :--- | :--- | :--- | :--- |
-| **`SotfVisual-3.2.zip`** (`SotfVisual.exe` + `SotfVisual.dll`) | Windows 10 / 11 (x64) | ~1.34 MB | Sons Of The Forest (Steam, Unity 2022.2.16f1, Direct3D 11) |
+| **`SotfVisual.exe`** (DLL мода внутри) | Windows 10 / 11 (x64) | ~1.84 MB | Sons Of The Forest (Steam, Unity 2022.2.16f1, Direct3D 11) |
 
 > [!NOTE]
 > Файлы игры **не изменяются**. Все исходные значения графики запоминаются и полностью восстанавливаются при отключении (**Вычистить**). Если игра вылетит при применении настроек, следующий запуск пройдёт с оригинальной графикой.
 
 > [!IMPORTANT]
-> Версия **3.2** проверена на тестовом стенде и на `GameAssembly.dll` игры — отчёты из долгих кооп-сессий приветствуются в Issues. Поскольку программа загружает неподписанную DLL в другой процесс, возможны предупреждения Windows/антивируса.
+> Версия **3.3** проверена на тестовом стенде и на `GameAssembly.dll` игры — отчёты из долгих кооп-сессий приветствуются в Issues. Поскольку программа загружает неподписанную DLL в другой процесс, возможны предупреждения Windows/антивируса.
 
 ---
 
@@ -87,12 +87,14 @@
 <a id="quick-start"></a>
 ## 🚀 Быстрый старт
 
-1. Скачайте **`SotfVisual-3.2.zip`** со страницы [Releases](https://github.com/MultiVisual/sotf-visual/releases/latest) и распакуйте в одну папку (держите **`SotfVisual.exe`** и **`SotfVisual.dll`** рядом).
+1. Скачайте **`SotfVisual.exe`** со страницы [Releases](https://github.com/MultiVisual/sotf-visual/releases/latest). Больше ничего не нужно.
 2. Запустите Sons Of The Forest и загрузитесь в мир.
 3. Откройте **`SotfVisual.exe`** и нажмите **Подключить к игре**.
 4. В игре коротко нажмите **правый Shift**, чтобы открыть меню.
 
 Чтобы полностью убрать мод, нажмите **Вычистить** в меню или кнопку очистки в лаунчере.
+
+В лаунчере также есть кнопки **Discord** и **GitHub**. Первое успешное подключение на компьютере один раз открывает [Discord-сервер](https://discord.com/invite/PhByFpv6pc) и [профиль GitHub](https://github.com/MultiVisual).
 
 | Клавиша | Действие |
 | :--- | :--- |
@@ -117,7 +119,7 @@
 Нужен **Visual Studio 2026** (Community или Build Tools) с компонентом разработки на **C++**.
 
 ```bat
-:: Собрать SotfVisual.dll и SotfVisual.exe в src\out\
+:: Собрать src\out\SotfVisual.exe (DLL мода встроена в него)
 src\build.bat
 
 :: Собрать вместе с тестовым инструментом
@@ -132,7 +134,7 @@ src\out\test.exe engine "C:\path\to\Sons Of The Forest"
 <a id="architecture"></a>
 ## 🧠 Архитектура
 
-Лаунчер ставит стандартный хук сообщений Windows на главный поток игры, и система загружает `SotfVisual.dll`. Настройки графики читаются и меняются через публичный **IL2CPP API** (`engine.cpp`) с сохранением всех исходных значений. Метки и HUD рисуются в кадре **Direct3D 11** (`overlay.cpp`, `overlay.hlsl`), а меню работает в отдельном программном окне (`menu.cpp`, `canvas.h`).
+Лаунчер ставит стандартный хук сообщений Windows на главный поток игры, и система загружает DLL мода, которую `SotfVisual.exe` несёт внутри и распаковывает в `%AppData%\MultiVisuals\SotfVisual`. Настройки графики читаются и меняются через публичный **IL2CPP API** (`engine.cpp`) с сохранением всех исходных значений. Метки и HUD рисуются в кадре **Direct3D 11** (`overlay.cpp`, `overlay.hlsl`), а меню работает в отдельном программном окне (`menu.cpp`, `canvas.h`).
 
 <details>
 <summary><b>📂 Структура кода (<code>src/</code>)</b></summary>

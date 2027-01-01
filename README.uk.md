@@ -31,7 +31,7 @@
 <div align="center">
 
 <a href="https://github.com/MultiVisual/sotf-visual/releases/latest">
-  <img src="https://img.shields.io/badge/%D0%97%D0%B0%D0%B2%D0%B0%D0%BD%D1%82%D0%B0%D0%B6%D0%B8%D1%82%D0%B8_%D0%BE%D1%81%D1%82%D0%B0%D0%BD%D0%BD%D1%96%D0%B9_%D1%80%D0%B5%D0%BB%D1%96%D0%B7-SotfVisual--3.2.zip_(v3.2)-FF387C?style=for-the-badge&logo=github&logoColor=white" alt="Завантажити останній реліз" />
+  <img src="https://img.shields.io/badge/%D0%97%D0%B0%D0%B2%D0%B0%D0%BD%D1%82%D0%B0%D0%B6%D0%B8%D1%82%D0%B8_%D0%BE%D1%81%D1%82%D0%B0%D0%BD%D0%BD%D1%96%D0%B9_%D1%80%D0%B5%D0%BB%D1%96%D0%B7-SotfVisual.exe_(v3.3)-FF387C?style=for-the-badge&logo=github&logoColor=white" alt="Завантажити останній реліз" />
 </a>
 
 </div>
@@ -40,13 +40,13 @@
 
 | Файл | Платформа | Розмір | Вимоги |
 | :--- | :--- | :--- | :--- |
-| **`SotfVisual-3.2.zip`** (`SotfVisual.exe` + `SotfVisual.dll`) | Windows 10 / 11 (x64) | ~1.34 MB | Sons Of The Forest (Steam, Unity 2022.2.16f1, Direct3D 11) |
+| **`SotfVisual.exe`** (DLL мода всередині) | Windows 10 / 11 (x64) | ~1.84 MB | Sons Of The Forest (Steam, Unity 2022.2.16f1, Direct3D 11) |
 
 > [!NOTE]
 > Файли гри **не змінюються**. Усі початкові налаштування графіки зберігаються та повністю відновлюються при відключенні (**Вычистить**). Якщо гра впаде під час застосування налаштувань, наступний запуск відбудеться з оригінальною графікою.
 
 > [!IMPORTANT]
-> Версія **3.2** перевірена на тестовому стенді та на `GameAssembly.dll` гри — відгуки з довгих кооп-сесій вітаються в Issues. Оскільки програма завантажує непідписану DLL в інший процес, можливі попередження Windows/антивірусу.
+> Версія **3.3** перевірена на тестовому стенді та на `GameAssembly.dll` гри — відгуки з довгих кооп-сесій вітаються в Issues. Оскільки програма завантажує непідписану DLL в інший процес, можливі попередження Windows/антивірусу.
 
 ---
 
@@ -87,12 +87,14 @@
 <a id="quick-start"></a>
 ## 🚀 Швидкий старт
 
-1. Завантажте **`SotfVisual-3.2.zip`** зі сторінки [Releases](https://github.com/MultiVisual/sotf-visual/releases/latest) і розпакуйте в одну папку (тримайте **`SotfVisual.exe`** і **`SotfVisual.dll`** поруч).
+1. Завантажте **`SotfVisual.exe`** зі сторінки [Releases](https://github.com/MultiVisual/sotf-visual/releases/latest). Більше нічого не потрібно.
 2. Запустіть Sons Of The Forest і завантажтесь у світ.
 3. Відкрийте **`SotfVisual.exe`** і натисніть **Подключить к игре**.
 4. У грі коротко натисніть **правий Shift**, щоб відкрити меню.
 
 Щоб повністю прибрати мод, натисніть **Вычистить** у меню або кнопку очищення в лаунчері.
+
+У лаунчері також є кнопки **Discord** і **GitHub**. Перше успішне підключення на комп'ютері один раз відкриває [Discord-сервер](https://discord.com/invite/PhByFpv6pc) і [профіль GitHub](https://github.com/MultiVisual).
 
 | Клавіша | Дія |
 | :--- | :--- |
@@ -117,7 +119,7 @@
 Потрібен **Visual Studio 2026** (Community або Build Tools) із компонентом розробки на **C++**.
 
 ```bat
-:: Зібрати SotfVisual.dll і SotfVisual.exe у src\out\
+:: Зібрати src\out\SotfVisual.exe (DLL мода вбудована в нього)
 src\build.bat
 
 :: Зібрати разом із тестовим інструментом
@@ -132,7 +134,7 @@ src\out\test.exe engine "C:\path\to\Sons Of The Forest"
 <a id="architecture"></a>
 ## 🧠 Архітектура
 
-Лаунчер встановлює стандартний хук повідомлень Windows на головний потік гри, і система завантажує `SotfVisual.dll`. Налаштування графіки читаються та змінюються через публічний **IL2CPP API** (`engine.cpp`) зі збереженням усіх початкових значень. Мітки та HUD малюються у кадрі **Direct3D 11** (`overlay.cpp`, `overlay.hlsl`), а меню працює в окремому програмному вікні (`menu.cpp`, `canvas.h`).
+Лаунчер встановлює стандартний хук повідомлень Windows на головний потік гри, і система завантажує DLL мода, яку `SotfVisual.exe` несе всередині та розпаковує в `%AppData%\MultiVisuals\SotfVisual`. Налаштування графіки читаються та змінюються через публічний **IL2CPP API** (`engine.cpp`) зі збереженням усіх початкових значень. Мітки та HUD малюються у кадрі **Direct3D 11** (`overlay.cpp`, `overlay.hlsl`), а меню працює в окремому програмному вікні (`menu.cpp`, `canvas.h`).
 
 <details>
 <summary><b>📂 Структура коду (<code>src/</code>)</b></summary>

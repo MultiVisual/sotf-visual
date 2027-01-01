@@ -114,7 +114,7 @@ static void Attach(HWND game) {
 }
 
 static DWORD WINAPI ModThread(void*) {
-    g_cleaned = false; g_pending = 0; Load(); Log("SOTF Visual 3.2 connected, mode %d", g_settings.mode);
+    g_cleaned = false; g_pending = 0; Load(); Log("SOTF Visual 3.3 connected, mode %d", g_settings.mode);
     if (ProcessAgeMs() < 30000) WaitForSingleObject(g_evUnload, 4000);   // let a game that is just starting settle first
     SetThreadDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
     g_msg = RegisterWindowMessageW(L"SonsOptimizer.Tick");
@@ -170,7 +170,7 @@ extern "C" __declspec(dllexport) LRESULT CALLBACK SonsHook(int code, WPARAM w, L
     if (g_logPath[0] && !InterlockedCompareExchange(&g_started, 1, 0)) {
         HMODULE self;   // every session holds the module once and releases only its own hold, so reconnecting right away is safe
         GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS, (LPCWSTR)&SonsHook, &self);
-        g_evUnload = NamedEvent(L"Unload"); g_evReady = NamedEvent(L"Ready"); g_evVersion = NamedEvent(L"v32");
+        g_evUnload = NamedEvent(L"Unload"); g_evReady = NamedEvent(L"Ready"); g_evVersion = NamedEvent(L"v33");
         if (HANDLE t = CreateThread(nullptr, 0, ModThread, nullptr, 0, nullptr)) CloseHandle(t);
     }
     return CallNextHookEx(nullptr, code, w, l);

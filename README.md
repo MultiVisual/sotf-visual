@@ -31,7 +31,7 @@
 <div align="center">
 
 <a href="https://github.com/MultiVisual/sotf-visual/releases/latest">
-  <img src="https://img.shields.io/badge/Download_Latest_Release-SotfVisual--3.2.zip_(v3.2)-FF387C?style=for-the-badge&logo=github&logoColor=white" alt="Download Latest Release" />
+  <img src="https://img.shields.io/badge/Download_Latest_Release-SotfVisual.exe_(v3.3)-FF387C?style=for-the-badge&logo=github&logoColor=white" alt="Download Latest Release" />
 </a>
 
 </div>
@@ -40,13 +40,13 @@
 
 | Artifact | Platform | Size | Requirements |
 | :--- | :--- | :--- | :--- |
-| **`SotfVisual-3.2.zip`** (`SotfVisual.exe` + `SotfVisual.dll`) | Windows 10 / 11 (x64) | ~1.34 MB | Sons Of The Forest (Steam, Unity 2022.2.16f1, Direct3D 11) |
+| **`SotfVisual.exe`** (the mod DLL is inside) | Windows 10 / 11 (x64) | ~1.84 MB | Sons Of The Forest (Steam, Unity 2022.2.16f1, Direct3D 11) |
 
 > [!NOTE]
 > Game files are **never modified**. Every original graphics value is saved before changing and fully restored when you detach (`Вычистить`). If the game crashes while applying settings, the next launch starts cleanly with original graphics.
 
 > [!IMPORTANT]
-> Version **3.2** is validated against the test stand-in and the game's `GameAssembly.dll`, and welcomes real co-op session reports in Issues. Because it loads a DLL into another process without a code signature, Windows/AV warnings may appear.
+> Version **3.3** is validated against the test stand-in and the game's `GameAssembly.dll`, and welcomes real co-op session reports in Issues. Because it loads a DLL into another process without a code signature, Windows/AV warnings may appear.
 
 ---
 
@@ -87,12 +87,14 @@
 <a id="quick-start"></a>
 ## 🚀 Quick Start & Usage
 
-1. Download **`SotfVisual-3.2.zip`** from [Releases](https://github.com/MultiVisual/sotf-visual/releases/latest) and extract it anywhere (keep **`SotfVisual.exe`** and **`SotfVisual.dll`** in the same folder).
+1. Download **`SotfVisual.exe`** from [Releases](https://github.com/MultiVisual/sotf-visual/releases/latest). That one file is the whole thing.
 2. Launch Sons Of The Forest and load into a world.
 3. Run **`SotfVisual.exe`** and click **Подключить к игре** (Connect).
 4. Tap **Right Shift** in-game to toggle the menu.
 
 To remove completely, press **Вычистить** in the menu or the clean-up button in the launcher — all original graphics values are restored.
+
+The launcher also has **Discord** and **GitHub** buttons. The first successful connect on a computer opens the [Discord server](https://discord.com/invite/PhByFpv6pc) and the [GitHub profile](https://github.com/MultiVisual) once.
 
 | Control | Action |
 | :--- | :--- |
@@ -117,7 +119,7 @@ To remove completely, press **Вычистить** in the menu or the clean-up b
 Requires **Visual Studio 2026** (Community or Build Tools) with the **Desktop development with C++** workload.
 
 ```bat
-:: Build SotfVisual.dll and SotfVisual.exe into src\out\
+:: Build src\out\SotfVisual.exe (the mod DLL is embedded in it)
 src\build.bat
 
 :: Also build offline test tools (no game needed for menu PNGs)
@@ -132,7 +134,7 @@ src\out\test.exe engine "C:\path\to\Sons Of The Forest"
 <a id="architecture"></a>
 ## 🧠 Architecture
 
-The launcher installs a standard Windows message hook on the game's main thread so Windows loads `SotfVisual.dll`. Graphics settings are read and adjusted through Unity's public **IL2CPP API** (`engine.cpp`), with original values tracked for guaranteed rollback. Markers and HUD elements render inside the game's **Direct3D 11** frame (`overlay.cpp`, `overlay.hlsl`), while the menu renders in its own software-composited layered window (`menu.cpp`, `canvas.h`).
+The launcher installs a standard Windows message hook on the game's main thread so Windows loads the mod DLL, which `SotfVisual.exe` carries inside and unpacks to `%AppData%\MultiVisuals\SotfVisual`. Graphics settings are read and adjusted through Unity's public **IL2CPP API** (`engine.cpp`), with original values tracked for guaranteed rollback. Markers and HUD elements render inside the game's **Direct3D 11** frame (`overlay.cpp`, `overlay.hlsl`), while the menu renders in its own software-composited layered window (`menu.cpp`, `canvas.h`).
 
 <details>
 <summary><b>📂 Source Layout (<code>src/</code>)</b></summary>

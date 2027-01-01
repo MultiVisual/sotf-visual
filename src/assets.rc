@@ -3,4 +3,6 @@ IDI_APP ICON "assets\\app.ico"
 RES_LOGO 10 "assets\\logo.png"
 #ifdef MENU
 RES_ICONS 10 "assets\\icons.ttf"
+#else
+RES_DLL 10 "out\\SotfVisual.dll"   // the mod travels inside SotfVisual.exe
 #endif

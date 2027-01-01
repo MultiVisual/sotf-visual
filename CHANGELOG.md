@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.3
+- One file: the mod DLL is inside `SotfVisual.exe`, no zip to unpack.
+- Discord and GitHub buttons in the launcher.
+- The first successful connect opens the Discord server and the author's GitHub profile, once.
+
 ## 3.2
 - Configs tab: save, load, rename, overwrite and delete named setups.
 - Settings and log moved to `%AppData%\MultiVisuals\SotfVisual`. Old settings are imported on first start.
